@@ -5,6 +5,20 @@ WLED is a community-driven project, and every contribution matters! We appreciat
 Our maintainers are here for two things: **helping you** improve your code, and **keeping WLED** lean, efficient, and maintainable. 
 We'll work with you to refine your contribution, but we'll also push back if something might create technical debt or add features without clear value. Don't take it personally - we're just protecting WLED's architecture while helping your contribution succeed!
 
+### Quick Jump
+
+* [Do not force-push](#updating-your-code)
+* [Our take on AI-assisted contributions](#source-code-from-an-ai-agent-or-bot)
+* [Explain in your own words, keep PRs scoped](#can-you-explain-it)
+* [CodeRabbit review comments](#coderabbitai-comments)
+* [Code Style Guide](#code-style)
+
+* [Developer Infos](#important-developer-infos)
+* [Starting your PR](#pr-from-a-branch-in-your-own-fork)
+* [Describe your PR](#describing-your-pr)
+* [During Review](#during-review)
+* [Merge Conflicts](#dealing-with-merge-conflicts)
+
 ## Opening Issues & Feature Requests
 
 Whether you're reporting a bug or suggesting a new feature, please lead with **what you want to achieve or what's bothering you, in plain language** - not with a specific code path, root cause, or proposed source change. For example, "the LEDs flicker when I use transition X at low brightness" or "I'd like to control WLED without needing an app" tells us what matters, before any technical detail.
@@ -77,6 +91,24 @@ Mention your testing in the PR description (e.g., "Tested on ESP32 + WS2812B").
 
 We're all volunteers, so reviews can take some time (longer during busy times). 
 Don't worry - we haven't forgotten you! Feel free to ping after a week if there's no activity.
+
+### CoderabbitAI Comments
+
+After submitting your PR, and when pushing new changes, our AI review tool 'CoderabbitAI' will review and comment on the source code.
+
+CodeRabbit findings are **review input**, not **mandatory changes**.
+
+Contributors should assess each finding against the code, tests, and project constraints. They can reject an incorrect finding or explain why a proposed change is unsuitable. Addressing every CodeRabbit comment is not a condition for a sound contribution.
+
+#### Talk to Me
+
+You can chat with the review bot by adding a comment that starts with `@coderabbitai`. Use this to ask questions, explain your intentions behind the code, request summaries, and so on. CodeRabbit cannot work on your code as a coding agent, but it can suggest code changes for you to test and commit.
+
+Example: ask for a summary of review comments (includes maintainer comments)
+
+   ```text
+   @coderabbitai create a prioritised list of suggested improvements for this PR to make it ready for merging. Where possible, include references to the original review comment.
+   ```
 
 ### Updating your code
 While the PR is open, you can keep updating your branch - just push more commits! GitHub will automatically update your PR. 
@@ -182,13 +214,17 @@ Why we ask for this: our maintainers are volunteers with limited time. A PR wher
 * If you don't feel confident using English, you can use AI for translating code comments and descriptions into English. AI bots are very good at understanding language. However, always check if the results are correct. The translation might still have wrong technical terms, or errors in some details.
 
 > [!IMPORTANT]
-> Fully or partially AI coded PRs MUST be declared clearly in the PR description, in addition to comment markers in the source code. This helps reviewers to set expectations and focus on typical AI mistakes. It also helps contributors to avoid frustration. 
+> Fully or partially AI coded PRs MUST be declared clearly in the PR description. This helps reviewers to set expectations and focus on typical AI mistakes. It also helps contributors to avoid frustration. 
 
 #### Can you explain it?
 
-Reviewers may ask you direct questions about your change, or about a root cause you've claimed. Please expect to answer these yourself, in your own words - not by pasting your AI's reply back verbatim without checking it first. If you can't currently answer a question, it's fine to say so and take the time to dig in; that's a much better outcome for everyone than a confident-sounding guess.
+Reviewers may ask you direct questions about your change, or about a root cause you've claimed. Please expect to answer these yourself, in your own words - not by pasting your AI's reply back verbatim. If you can't currently answer a question, it's fine to say so and take the time to dig in; that's a much better outcome for everyone than a confident-sounding guess.
 
 This applies especially to root-cause claims. Before writing "the bug is caused by X", please verify it against the actual code path (and, ideally, a log or a reproduction) rather than asserting it purely because an AI sounded sure. A quick note on how you verified it goes a long way, e.g. "confirmed by adding a debug print at `strip.cpp:123` - the value was indeed wrapping around". If you haven't verified it yet, say that too ("AI suggested this cause, not yet confirmed") - it's honest and saves everyone time.
+
+#### Don't let an AI agent explain for you
+
+We understand that AI is useful when communicating as a non-native English speaker. Using AI to improve the grammar or clarity of text you have written yourself is fine. However do not use AI to auto-generate answers to questions from reviewers, or to auto-generate PR descriptions. You should understand and be able to explain your own work. Using AI to improve grammar or clarity is fine, but the substance must be your own.
 
 #### Keep PRs scoped
 
@@ -203,7 +239,7 @@ AI tools are powerful but "often wrong" - your judgment is essential! 😊
 
 - ✅ **Understand the code** - As the person contributing to WLED, make sure you understand exactly what the AI-generated source code does
 - ✅ **Review carefully** - AI can lose comments, introduce bugs, or make unnecessary changes
-- ✅ **Be transparent** - Add comments `// AI: below section was generated by an AI` ... `// AI: end` around larger chunks
+- ✅ **Be transparent** - Please truthfully disclose AI usage and what you did yourself in the PR description
 - ✅ **Use AI for translation** - AI is great for translating comments to English (but verify technical terms!)
 - ✅ **Keep it scoped** - Don't let an agent "helpfully" expand a small fix into a big refactor without asking you first
 
@@ -212,10 +248,12 @@ AI tools are powerful but "often wrong" - your judgment is essential! 😊
 For AI-assisted changes, feel free to paste a short block like this into your PR description. This helps reviewers to set the right expectations quickly - no need to write more than a few lines:
 
 ```text
-AI assistance: yes
-What the AI drafted: <e.g. the initial fix in usermod X, refactoring of function Y>
-What I verified/tested myself: <e.g. read through the diff, tested on ESP32 + WS2812B, confirmed the root cause with a debug print>
-Untested / unsure about: <anything you didn't get to verify>
+### AI assistance: _yes/no_
+
+* What the AI drafted: _e.g. the initial fix in usermod X, refactoring of function Y_
+* What I designed/coded myself: _e.g. I wrote the main effect source code myself. AI helped me integrate it into WLED's effect framework._
+* What I verified/tested myself: _e.g. read through the diff, tested on ESP32 + WS2812B, confirmed the root cause with a debug build_
+* Untested / unsure about: _anything you didn't get to verify_
 ```
 
 ### Code style
@@ -224,6 +262,7 @@ Don't stress too much about style! When in doubt, just match the style in the fi
 
 Our review bot (coderabbit) has learned lots of detailed guides and hints - it will suggest them automatically when you submit a PR for review.
 If you are curious, these are the detailed guides:
+
 * [C++ Coding](docs/cpp.instructions.md)
 * [WebUi: HTML, JS, CSS](docs/web.instructions.md)
 
@@ -257,23 +296,54 @@ if (a == b)
 }
 ```
 
-
 There should always be a space between a keyword and its condition and between the condition and brace.  
 Within the condition, no space should be between the parenthesis and variables.  
 Spaces between variables and operators are up to the authors discretion.
 There should be no space between function names and their argument parenthesis.
 
-Good:  
+Good:
 ```cpp
 if (a == b) {
   doStuff(a);
 }
 ```
 
-Not good:  
+Not good:
 ```cpp
 if( a==b ){
   doStuff ( a);
+}
+```
+
+Prefer compact function parameter lists and `if` conditions rather than putting each parameter or condition part on its own line. Wrap parameter lists only when they become very long.
+
+Good:
+
+```cpp
+void setColor(uint8_t red, uint8_t green, uint8_t blue);  // sets main segment color
+
+
+if (enabled && segment.isActive() && color != 0) { // check if modifications are allowed
+  setColor(red, green, blue);
+}
+```
+
+
+Not good:
+
+```cpp
+void setColor (
+  uint8_t red,
+  uint8_t green,
+  uint8_t blue
+);
+
+if (enabled &&
+    segment.isActive() &&
+    color != 0) {
+  setColor(red, 
+          green, 
+          blue);
 }
 ```
 
